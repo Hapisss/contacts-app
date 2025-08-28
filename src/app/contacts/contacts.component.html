@@ -1,0 +1,60 @@
+<div class="max-w-2xl mx-auto p-4 space-y-6">
+
+  <!-- Error -->
+  <div *ngIf="error" class="bg-red-100 text-red-700 p-2 rounded">
+    {{ error }}
+  </div>
+
+  <!-- Add form -->
+  <form [formGroup]="form" (ngSubmit)="add()" class="flex gap-2 items-center">
+    <input type="text" formControlName="name" placeholder="Name" class="border rounded px-2 py-1 flex-1" />
+    <input type="text" formControlName="phone" placeholder="Phone" class="border rounded px-2 py-1 flex-1" />
+    <input type="email" formControlName="email" placeholder="Email" class="border rounded px-2 py-1 flex-1" />
+    <button type="submit" class="bg-blue-500 text-white px-3 py-1 rounded">
+      Add
+    </button>
+  </form>
+
+  <!-- Contact list -->
+  <ul class="divide-y border rounded">
+    <li *ngFor="let c of contacts" class="flex justify-between items-center p-2">
+      <div>
+        <p class="font-medium">{{ c.name }}</p>
+        <p class="text-sm text-gray-600">{{ c.phone }} | {{ c.email }}</p>
+      </div>
+      <div class="flex gap-2">
+        <button (click)="showDetail(c.id!)" class="text-blue-600 hover:underline">Detail</button>
+        <button (click)="startEdit(c)" class="text-yellow-600 hover:underline">Edit</button>
+        <button (click)="delete(c.id!)" class="text-red-600 hover:underline">Delete</button>
+      </div>
+    </li>
+  </ul>
+
+  <!-- Detail modal -->
+  <div *ngIf="selected" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+    <div class="bg-white p-6 rounded shadow-lg w-96">
+      <h3 class="text-lg font-semibold mb-4">Contact Detail</h3>
+      <p><span class="font-medium">Name:</span> {{ selected.name }}</p>
+      <p><span class="font-medium">Phone:</span> {{ selected.phone }}</p>
+      <p><span class="font-medium">Email:</span> {{ selected.email }}</p>
+      <button (click)="selected = null" class="mt-4 bg-gray-300 px-4 py-1 rounded">Close</button>
+    </div>
+  </div>
+
+  <!-- Edit modal -->
+  <div *ngIf="editing" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+    <div class="bg-white p-6 rounded shadow-lg w-96">
+      <h3 class="text-lg font-semibold mb-4">Edit Contact</h3>
+      <form [formGroup]="form" (ngSubmit)="update()" class="space-y-2">
+        <input type="text" formControlName="name" placeholder="Name" class="border rounded px-2 py-1 w-full" />
+        <input type="text" formControlName="phone" placeholder="Phone" class="border rounded px-2 py-1 w-full" />
+        <input type="email" formControlName="email" placeholder="Email" class="border rounded px-2 py-1 w-full" />
+        <div class="flex justify-end gap-2 mt-3">
+          <button type="button" (click)="cancelEdit()" class="bg-gray-300 px-4 py-1 rounded">Cancel</button>
+          <button type="submit" class="bg-blue-500 text-white px-4 py-1 rounded">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>
